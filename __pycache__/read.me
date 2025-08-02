@@ -1,0 +1,62 @@
+# Micrograd XOR Solver
+
+This project implements a neural network from scratch to solve the XOR problem, using a custom autograd engine inspired by Andrej Karpathy’s [Micrograd](https://github.com/karpathy/micrograd). The XOR problem, a classic non-linear classification task, demonstrates the power of neural networks to learn complex patterns that simple linear models cannot handle. The project includes an autograd engine, a modular neural network framework, and a training pipeline, showcasing core AI concepts like backpropagation, gradient descent, and visualization.
+
+## Project Overview
+
+The XOR problem involves predicting outputs `[0, 1, 1, 0]` for inputs `[(0,0), (0,1), (1,0), (1,1)]`. This project:
+- Builds a **custom autograd engine** to compute gradients automatically.
+- Implements a **multi-layer perceptron (MLP)** with 2 input neurons, 4 hidden neurons (with ReLU), and 1 output neuron.
+- Trains the MLP using gradient descent to learn the XOR function.
+- Visualizes the training process with a loss plot saved as `xor_loss.png`.
+
+This project demonstrates my ability to implement deep learning concepts from scratch, making it a valuable addition to my AI portfolio alongside projects like thyroid detection and EEG analysis.
+
+## Results
+
+After training for 1000 iterations with a learning rate of 0.05, the neural network achieved near-perfect predictions:
+
+- Input `(0,0)` → Output: `8.326672684688674e-17` (~0)
+- Input `(0,1)` → Output: `1.0`
+- Input `(1,0)` → Output: `0.9999999999999999` (~1)
+- Input `(1,1)` → Output: `0.0`
+
+These match the XOR truth table `[0, 1, 1, 0]`, proving the model successfully learned the non-linear pattern.
+
+The loss plot (`xor_loss.png`) shows the mean squared error decreasing over iterations, confirming effective training:
+
+![Loss Plot](xor_loss.png)
+
+## Files
+
+- **`engine.py`**: Implements the `Value` class for automatic differentiation, supporting operations like addition, multiplication, subtraction, power, and ReLU, with backpropagation via topological sort.
+- **`nn.py`**: Defines neural network components (`Module`, `Neuron`, `Layer`, `MLP`) for building a flexible MLP architecture.
+- **`xor_project.py`**: Main script that sets up the XOR dataset, trains the MLP, prints predictions, and generates the loss plot using Matplotlib.
+- **`xor_loss.png`**: Visualizes the training loss over 1000 iterations.
+
+## How It Works
+
+1. **Autograd Engine** (`engine.py`):
+   - The `Value` class tracks scalar values and gradients, enabling automatic differentiation for operations like `+`, `*`, `-`, `**`, and ReLU.
+   - The `backward()` method computes gradients using the chain rule, supporting backpropagation.
+
+2. **Neural Network** (`nn.py`):
+   - Implements a modular MLP with 2 inputs, 4 hidden neurons (with ReLU), and 1 output.
+   - Uses `Value` objects for all computations to enable gradient tracking.
+
+3. **Training and Visualization** (`xor_project.py`):
+   - Defines the XOR dataset: inputs `[(0,0), (0,1), (1,0), (1,1)]`, targets `[0, 1, 1, 0]`.
+   - Trains the MLP for 1000 iterations using mean squared error loss and gradient descent (learning rate 0.05).
+   - Outputs predictions and saves/displays the loss plot.
+
+## Setup and Running
+
+### Prerequisites
+- Python 3.10
+- Matplotlib (for plotting)
+
+### Steps
+1. Clone the repository:
+   ```bash
+   git clone <your-repo-url>
+   cd micrograd-xor-solver
